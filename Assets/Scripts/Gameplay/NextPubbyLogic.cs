@@ -3,9 +3,9 @@ using UnityEngine;
 //<summary> This script will spawn the next pubby on the Slope. - Zander :3 </summary>
 public class NextPubbyLogic : MonoBehaviour
 {
-    private ServiceHub serviceHub;
+    int currentPubbyIndex;
 
-    private int currentPubbyIndex;
+    ServiceHub serviceHub;
 
     private void Start()
     {

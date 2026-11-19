@@ -3,16 +3,16 @@ using UnityEngine;
 //<Summary> This script is used for the falling Pubbies in the loading screen. - Zander :3 <Summary>
 public class FallingPubbies : MonoBehaviour
 {
-    private float minX = -6f;
-    private float maxX = 6f;
+    float minX = -6f;
+    float maxX = 6f;
 
-    private float startingMinY = -8;
-    private float startingMaxY = 8;
+    float startingMinY = -8;
+    float startingMaxY = 8;
 
-    private float minY = 11;
-    private float maxY = 12;
+    float minY = 11;
+    float maxY = 12;
 
-    private Rigidbody2D rb;
+    Rigidbody2D rb;
 
     //Not making this a method because I need to set Y differently at start, so these 2 methods are different
     private void Start()

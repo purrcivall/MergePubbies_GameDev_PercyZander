@@ -5,14 +5,14 @@ using UnityEngine.SceneManagement;
 //<summary> This script handles UI Buttons! - Zander :3 <summary>
 public class UIManager : MonoBehaviour
 {
-    public GameObject settingsMenu;
-    public GameObject creditsMenu;
-    public GameObject pauseMenu;
+    [SerializeField] GameObject settingsMenu;
+    [SerializeField] GameObject creditsMenu;
+    [SerializeField] GameObject pauseMenu;
 
     public bool isPaused;
     public bool isGameOver; //Will make it so you can't paused after GameOver is triggered
 
-    private ServiceHub serviceHub;
+    ServiceHub serviceHub;
 
     private void Start()
     {

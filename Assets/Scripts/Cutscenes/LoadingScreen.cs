@@ -5,18 +5,18 @@ using UnityEngine;
 //<Summary> This script is used for the fake loading screen before the actual gameplay
 public class LoadingScreen : MonoBehaviour
 {
-    private ServiceHub serviceHub;
+    ServiceHub serviceHub;
 
-    private float randomLoadTime;
+    float randomLoadTime;
 
-    public GameObject readyScreen;
-    public GameObject goScreen;
+    [SerializeField] GameObject readyScreen;
+    [SerializeField] GameObject goScreen;
 
-    public GameObject gamePlay;
-    public GameObject loadingScreen;
+    [SerializeField] GameObject gamePlay;
+    [SerializeField] GameObject loadingScreen;
 
-    public TextMeshProUGUI tipDisplay;
-    public string[] tips;
+    [SerializeField] TextMeshProUGUI tipDisplay;
+    [SerializeField] string[] tips;
 
     private void Start()
     {

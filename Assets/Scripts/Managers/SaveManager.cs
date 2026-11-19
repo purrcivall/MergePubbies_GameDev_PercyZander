@@ -5,7 +5,7 @@ using UnityEngine;
 
 public class SaveManager : MonoBehaviour
 {
-    private ServiceHub serviceHub;
+    ServiceHub serviceHub;
 
     private void Start()
     {

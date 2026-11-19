@@ -5,20 +5,19 @@ using UnityEngine.UI;
 //<summary> This script is used for the Game Over Trigger! - Zander :3 </summary>
 public class GameOverTrigger : MonoBehaviour
 {
-    private SpriteRenderer sr;
+    SpriteRenderer sr;
+    bool isTriggerStay;
 
-    private bool isTriggerStay;
-    public int currentCountDown = 0;
-    public int maxCountDown = 5;
+    [SerializeField] int currentCountDown = 0;
+    [SerializeField] int maxCountDown = 5;
+    [SerializeField] float fadeOutTime;
+    [SerializeField] GameObject floor;
+    [SerializeField] GameObject frontFloorSprite;
+    [SerializeField] GameObject scoreSign;
+    [SerializeField] GameObject gameOverUI;
+    [SerializeField] Image gameOverScreen;
 
-    public GameObject floor;
-    public GameObject frontFloorSprite;
-    public Image gameOverScreen;
-    public GameObject scoreSign;
-    public GameObject gameOverUI;
-    public float fadeOutTime;
-
-    private ServiceHub serviceHub;
+    ServiceHub serviceHub;
 
     private void Start()
     {

@@ -5,14 +5,14 @@ using UnityEngine.InputSystem;
 //<summary> This script is used with the Spawner! It tracks the players mouseX and spawns Pubbies. - Zander :3 </summary>
 public class Spawner : MonoBehaviour
 {
-    private float currentX;
-    private Vector3 mousePos;
-    private bool canSpawn = true;
+    float currentX;
+    Vector3 mousePos;
+    bool canSpawn = true;
 
     public float minX;
     public float maxX;
-    private float cooldown = .5f;
-    private float lastSpawnTime;
+    float cooldown = .5f;
+    float lastSpawnTime;
 
     public int currentPubby = 9;
     public int nextPubby;
@@ -23,11 +23,11 @@ public class Spawner : MonoBehaviour
     public GameObject nextPubbySpawner;
     public GameObject nextPubbyPrefab;
 
-    private AudioClip[] pubbyBarks;
+    AudioClip[] pubbyBarks;
 
-    private GameObject clone;
+    GameObject clone;
 
-    private ServiceHub serviceHub;
+    ServiceHub serviceHub;
 
     private void Start()
     {

@@ -5,24 +5,24 @@ using UnityEngine.UI;
 public class AudioManager : MonoBehaviour
 {
     public AudioSource musicAudioSource;
-    public AudioSource pubbieBarkAudioSource;
-    public AudioSource sfxAudioSource;
+    [SerializeField] AudioSource pubbieBarkAudioSource;
+    [SerializeField] AudioSource sfxAudioSource;
 
-    public AudioClip successAudioClip;
-    public AudioClip gameOverAudioClip;
-    public AudioClip introludeAudioClip;
-    public AudioClip gameplayAudioClip;
+    [SerializeField] AudioClip successAudioClip;
+    [SerializeField] AudioClip gameOverAudioClip;
+    [SerializeField] AudioClip introludeAudioClip;
+    [SerializeField] AudioClip gameplayAudioClip;
 
-    public AudioClip[] percyBarks;
-    public AudioClip[] zanderBarks;
+    [SerializeField] AudioClip[] percyBarks;
+    [SerializeField] AudioClip[] zanderBarks;
 
-    public Slider musicSlider;
-    public Slider pubbieBarkSlider;
-    public Slider sfxSlider;
+    [SerializeField] Slider musicSlider;
+    [SerializeField] Slider pubbieBarkSlider;
+    [SerializeField] Slider sfxSlider;
 
-    static private float musicVolume = 1;
-    static private float pubbieBarkVolume = 1;
-    static private float sfxVolume = 1;
+    static float musicVolume = 1;
+    static float pubbieBarkVolume = 1;
+    static float sfxVolume = 1;
 
     private void Start()
     {

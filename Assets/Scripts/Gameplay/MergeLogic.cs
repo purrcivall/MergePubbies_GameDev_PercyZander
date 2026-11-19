@@ -5,20 +5,19 @@ using UnityEngine;
 public class MergeLogic : MonoBehaviour
 {
     //Big to Small Pubby (0 = Biggest, 9 = Smallest)
-    private string[] pubbyTags = { "Wolf", "Samo", "Rott", "Husky", "Golden", "Beagle", "Shiba", "Dasch", "Pom", "Malt" };
+    string[] pubbyTags = { "Wolf", "Samo", "Rott", "Husky", "Golden", "Beagle", "Shiba", "Dasch", "Pom", "Malt" };
     public float[] pubbyRadius = { 2.5f, 2.2f, 1.85f, 1.55f, 1.25f, 1.1f, .82f, .65f, .48f, .32f };
-    private int[] pubbyScore = { 10, 9, 8, 7, 6, 5, 4, 3, 2, 1 };
+    int[] pubbyScore = { 10, 9, 8, 7, 6, 5, 4, 3, 2, 1 };
     public Sprite[] pubbySprites;
     public Sprite[] EvilPubbySprites;
-    private int currentPubbyIndex;
+    int currentPubbyIndex;
 
-    private ServiceHub serviceHub;
+    [SerializeField] float expandSpeed;
+    bool isEvilPubby = false;
 
-    public float expandSpeed;
-    public bool isEvilPubby = false;
-
-    private ParticleSystem greenAura;
-
+    ServiceHub serviceHub;
+    ParticleSystem greenAura;
+    
     private void Start()
     {
         serviceHub = ServiceHub.Instance;
