@@ -74,6 +74,8 @@ public class Spawner : MonoBehaviour
             Instantiate(pubbyPrefab, transform.position, Quaternion.identity);
             StartCoroutine(ChangeCurrentPubby());
             Destroy(clone);
+
+            serviceHub.TutorialManager.RandomMessageChance();
         }
     }
 

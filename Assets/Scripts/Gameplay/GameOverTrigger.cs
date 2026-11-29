@@ -57,6 +57,7 @@ public class GameOverTrigger : MonoBehaviour
             yield return new WaitForSeconds(1f);
 
             if (isTriggerStay) currentCountDown++;
+            if (currentCountDown >= 3) serviceHub.TutorialManager.ChangeTutorialText("Get your Pubbies out of that red line! \nHuss Huss Huss!");
 
             if (currentCountDown >= maxCountDown)
             {

@@ -3,6 +3,7 @@ using System.IO;
 using System.Runtime.Serialization.Formatters.Binary;
 using UnityEngine;
 
+//<Summary> this script is used for Save Data. - Zander :3 <Summary>
 public class SaveManager : MonoBehaviour
 {
     ServiceHub serviceHub;

@@ -11,8 +11,11 @@ public class GameManager : MonoBehaviour
     [SerializeField] TextMeshProUGUI highScoreDisplay;
     [SerializeField] TextMeshProUGUI gameOverScoreDisplay;
 
+    ServiceHub serviceHub;
+
     public void Start()
     {
+        serviceHub = ServiceHub.Instance;
         highScoreDisplay.text = $"Best: {highScore}";
     }
 
@@ -22,6 +25,8 @@ public class GameManager : MonoBehaviour
         if (currentScore > highScore) highScore = currentScore;
 
         UpdateScore();
+
+        if (currentScore == 500) serviceHub.TutorialManager.ChangeTutorialText("You got to 500 points! I'm gonna lick you!");
     }
 
     public void UpdateScore()

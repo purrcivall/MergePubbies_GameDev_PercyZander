@@ -29,6 +29,7 @@ public class MergeLogic : MonoBehaviour
         {
             isEvilPubby = true;
             greenAura.Play();
+            serviceHub.TutorialManager.ChangeTutorialText("Evil Pubby Alert! Merge it with its good counterpart!");
         }
 
         currentPubbyIndex = serviceHub.Spawner.currentPubby;
@@ -71,6 +72,7 @@ public class MergeLogic : MonoBehaviour
         {
             serviceHub.AudioManager.PlaySuccess();
             Destroy(gameObject);
+            serviceHub.TutorialManager.ChangeTutorialText("OMG! You merged your first big pubbies! \nand it disintegrated!");
         }
         else UpdatePubbyInformation();
     }

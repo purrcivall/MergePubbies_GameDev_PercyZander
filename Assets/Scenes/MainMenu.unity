@@ -1756,6 +1756,7 @@ MonoBehaviour:
   uiManager: {fileID: 980956604}
   audioManager: {fileID: 897041451}
   saveManager: {fileID: 2015263001}
+  tutorialManager: {fileID: 0}
 --- !u!4 &445977282
 Transform:
   m_ObjectHideFlags: 0
@@ -4258,7 +4259,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8a1d04b6ffd72eb469763b9eda9ba233, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
-  currentScore: 0
   currentScoreDisplay: {fileID: 510370611}
   highScoreDisplay: {fileID: 1744218828}
   gameOverScoreDisplay: {fileID: 630485104}
