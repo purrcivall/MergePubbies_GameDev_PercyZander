@@ -22,6 +22,7 @@ public class SaveManager : MonoBehaviour
 
         PlayerData data = new PlayerData();
         data.highScore = GameManager.highScore;
+        data.tutorialEnabled = GameManager.tutorialEnabled;
 
         bf.Serialize(file, data);
         file.Close();
@@ -37,6 +38,7 @@ public class SaveManager : MonoBehaviour
             file.Close();
 
             GameManager.highScore = data.highScore;
+            GameManager.tutorialEnabled = data.tutorialEnabled;
         }
     }
 }
@@ -45,4 +47,5 @@ public class SaveManager : MonoBehaviour
 class PlayerData
 {
     public int highScore;
+    public bool tutorialEnabled;
 }

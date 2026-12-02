@@ -1,11 +1,16 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 //<summary> For now, this script just handles keeping track of the Score. - Zander :3 </summary>
 public class GameManager : MonoBehaviour
 {
     int currentScore = 0;
     public static int highScore = 0;
+
+    public static bool tutorialEnabled = true;
+    [SerializeField] GameObject tutorialPubby;
+    [SerializeField] Toggle tutorialToggle;
 
     [SerializeField] TextMeshProUGUI currentScoreDisplay; //Calling these "Displays" instead of text so its not currentScoreText.text
     [SerializeField] TextMeshProUGUI highScoreDisplay;
@@ -17,6 +22,8 @@ public class GameManager : MonoBehaviour
     {
         serviceHub = ServiceHub.Instance;
         highScoreDisplay.text = $"Best: {highScore}";
+        tutorialPubby.SetActive(tutorialEnabled);
+        tutorialToggle.isOn = tutorialEnabled;
     }
 
     public void AddScore(int scoreToAdd)
@@ -34,5 +41,12 @@ public class GameManager : MonoBehaviour
         currentScoreDisplay.text = $"Score: {currentScore}";
         highScoreDisplay.text = $"Best: {highScore}";
         gameOverScoreDisplay.text = $"Score: {currentScore}";
+    }
+
+    public void ChangeBool(bool boolValue)
+    {
+        tutorialEnabled = boolValue;
+        tutorialPubby.SetActive(tutorialEnabled);
+        serviceHub.SaveManager.Save();
     }
 }
