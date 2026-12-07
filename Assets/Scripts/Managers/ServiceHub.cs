@@ -13,6 +13,7 @@ public class ServiceHub : MonoBehaviour
     [SerializeField] private AudioManager audioManager;
     [SerializeField] private SaveManager saveManager;
     [SerializeField] private TutorialManager tutorialManager;
+    [SerializeField] private Shop shop;
 
     public Spawner Spawner => spawner;
     public MergeLogic MergeLogic => mergelogic;
@@ -21,6 +22,7 @@ public class ServiceHub : MonoBehaviour
     public AudioManager AudioManager => audioManager;
     public SaveManager SaveManager => saveManager;
     public TutorialManager TutorialManager => tutorialManager;
+    public Shop Shop => shop;
 
     private void Awake()
     {

@@ -57,8 +57,17 @@ public class Spawner : MonoBehaviour
             currentX = mousePos.x;
 
             //Prevents spawner from going past certain point
-            if (currentX < minX) currentX = minX;
-            else if (currentX > maxX) currentX = maxX;
+            if (currentX < minX)
+            {
+                currentX = minX;
+                canSpawn = false;
+            }
+            else if (currentX > maxX)
+            {
+                currentX = maxX;
+                canSpawn = false;
+            }
+            else canSpawn = true;
 
             transform.position = new Vector3(currentX, transform.position.y, transform.position.z);
         }

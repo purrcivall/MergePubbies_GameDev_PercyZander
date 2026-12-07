@@ -315,16 +315,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0909c625b25f7a4b96d19552a01fcd3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TutorialManager
-  randomMesssages:
-  - You're doing Pawsome!
-  - Wag tails with me, twin!
-  - Ough, I love Peanut Butter, but I can't eat it cause I'll get fat
-  - Door is jammed? Wait I'm mad
-  - I haven't been the same since the Pubby Massacre of 1996
-  - I'm getting laid off at the end of this month, how will I feed my Pubbies
-  - I used to have 3 kids, but they were frame perfect merges
-  - My body is a machine that turns 2 small Pubbies into 1 big Pubby
-  - I hope Beagy doesn't get merged, I still owe him a boop
+  randomMessages:
+  - You're so Pawsome!
+  - Wag tails with me, Twin!
+  - Ough, I love peanut butter, but I can't eat it cause I'll get fat.
+  - Door is jammed, wait I'm mad!
+  - 'I haven''t been the same since the Pubby Massacre of 1996. '
+  - I'm getting laid off, how will I feed my Pubbies!
+  - I used to have 3 kids, but they were frame perfect merges.
+  - 'My body is a machine that turns 2 small pubbies into 1 big pubby! '
+  - I hope Beagy doesn't get merged, I still owe him a boop.
   randomSounds:
   - {fileID: 8300000, guid: 465b011fff1609e43b0fa0bcd8ec7369, type: 3}
   - {fileID: 8300000, guid: 53c11f625cf9c81429f358a1c007fe09, type: 3}
@@ -352,6 +352,8 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 56e21019f6213094a93e28bf59ea6177, type: 3}
   - {fileID: 8300000, guid: eaaf6b18451dc3944b1decec48ca1f42, type: 3}
   - {fileID: 8300000, guid: 35396a8c4f8c8284eaa6592460b8b2e6, type: 3}
+  - {fileID: 8300000, guid: 02b0bcf936bef524498b25a1ab14c124, type: 3}
+  - {fileID: 8300000, guid: 8dcd8ff3c9888dc489f55110b90ccc3a, type: 3}
 --- !u!1 &20806810
 GameObject:
   m_ObjectHideFlags: 0
@@ -1500,6 +1502,7 @@ MonoBehaviour:
   audioManager: {fileID: 576749099}
   saveManager: {fileID: 931529504}
   tutorialManager: {fileID: 8065473}
+  shop: {fileID: 0}
 --- !u!1 &148435447
 GameObject:
   m_ObjectHideFlags: 0
@@ -3393,9 +3396,9 @@ RectTransform:
   m_Children:
   - {fileID: 1003303008}
   - {fileID: 1715534528}
+  - {fileID: 2147472867}
   - {fileID: 1478518969}
   - {fileID: 148435448}
-  - {fileID: 2147472867}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -4530,6 +4533,7 @@ MonoBehaviour:
   - I'm Pubby
   - Pubbies are round cause they are full of joy
   - Evil Pubby stink transends the UI
+  - Keep your mouse within the jar
 --- !u!1 &766216418
 GameObject:
   m_ObjectHideFlags: 0
@@ -5334,7 +5338,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 830330645}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
@@ -15043,8 +15047,8 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 8065473}
         m_TargetAssemblyTypeName: TutorialManager, Assembly-CSharp
-        m_MethodName: ChangeTutorialText
-        m_Mode: 5
+        m_MethodName: JohnGotTouched
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine

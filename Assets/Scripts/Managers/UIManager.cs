@@ -56,7 +56,7 @@ public class UIManager : MonoBehaviour
     {
         //This method can be used for both pausing and unpausing, so not calling this method a button
 
-        if (!isGameOver)
+        if (!isGameOver && !serviceHub.Shop.inShop)
         {
             isPaused = !isPaused; //Flips true or false
             pauseMenu.SetActive(!pauseMenu.activeSelf); //Toggles menu

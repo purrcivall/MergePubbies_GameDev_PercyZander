@@ -57,7 +57,7 @@ public class GameOverTrigger : MonoBehaviour
             yield return new WaitForSeconds(1f);
 
             if (isTriggerStay) currentCountDown++;
-            if (currentCountDown >= 3)
+            if (currentCountDown == 3)
             {
                 serviceHub.TutorialManager.ChangeTutorialText("Get your Pubbies out of that red line! \nHuss Huss Huss!");
                 serviceHub.AudioManager.sfxAudioSource.PlayOneShot(serviceHub.TutorialManager.miscellaneousSounds[Random.Range(0,2)]);
@@ -65,6 +65,7 @@ public class GameOverTrigger : MonoBehaviour
 
             if (currentCountDown >= maxCountDown)
             {
+                serviceHub.Shop.shopUnlocked = false;
                 serviceHub.AudioManager.musicAudioSource.Stop();
                 StartCoroutine(FadeImage());
                 floor.SetActive(false);
