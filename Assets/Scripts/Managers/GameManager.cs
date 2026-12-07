@@ -33,7 +33,11 @@ public class GameManager : MonoBehaviour
 
         UpdateScore();
 
-        if (currentScore == 500) serviceHub.TutorialManager.ChangeTutorialText("You got to 500 points! I'm gonna lick you!");
+        if (currentScore == 500)
+        {
+            serviceHub.TutorialManager.ChangeTutorialText("You got to 500 points! I'm gonna lick you!");
+            serviceHub.AudioManager.sfxAudioSource.PlayOneShot(serviceHub.TutorialManager.miscellaneousSounds[Random.Range(11, 13)]);
+        }
     }
 
     public void UpdateScore()

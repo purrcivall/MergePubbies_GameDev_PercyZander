@@ -6,7 +6,7 @@ public class AudioManager : MonoBehaviour
 {
     public AudioSource musicAudioSource;
     [SerializeField] AudioSource pubbieBarkAudioSource;
-    [SerializeField] AudioSource sfxAudioSource;
+    public AudioSource sfxAudioSource;
 
     [SerializeField] AudioClip successAudioClip;
     [SerializeField] AudioClip gameOverAudioClip;

@@ -40,5 +40,6 @@ public class LoadingScreen : MonoBehaviour
         serviceHub.AudioManager.PlayGameplay();
         gamePlay.SetActive(true);
         loadingScreen.SetActive(false);
+        serviceHub.AudioManager.sfxAudioSource.PlayOneShot(serviceHub.TutorialManager.miscellaneousSounds[Random.Range(13, 16)]);
     }
 }

@@ -324,6 +324,34 @@ MonoBehaviour:
   - I'm getting laid off at the end of this month, how will I feed my Pubbies
   - I used to have 3 kids, but they were frame perfect merges
   - My body is a machine that turns 2 small Pubbies into 1 big Pubby
+  - I hope Beagy doesn't get merged, I still owe him a boop
+  randomSounds:
+  - {fileID: 8300000, guid: 465b011fff1609e43b0fa0bcd8ec7369, type: 3}
+  - {fileID: 8300000, guid: 53c11f625cf9c81429f358a1c007fe09, type: 3}
+  - {fileID: 8300000, guid: dfe4952d8c0097a4dbf1a8bbfeae862f, type: 3}
+  - {fileID: 8300000, guid: d6f7652e7230c5746b27f0e1fad22cd4, type: 3}
+  - {fileID: 8300000, guid: 0022e8d737977f0478c54f66cd82119b, type: 3}
+  - {fileID: 8300000, guid: 5669b9bf7543cb649afeb4920cf29d6b, type: 3}
+  - {fileID: 8300000, guid: 4d1aab7dfd4b58e4c87f0131dac9d3d6, type: 3}
+  - {fileID: 8300000, guid: 52578fe9641ddda43bfc65cb339e45ff, type: 3}
+  - {fileID: 8300000, guid: a6f64dc0d6e4cdc40ab043600726665a, type: 3}
+  miscellaneousSounds:
+  - {fileID: 8300000, guid: 761d84ba7b52cde4bbc16563c56842f9, type: 3}
+  - {fileID: 8300000, guid: 1b98a57cd3087cb45b92f64569cce1c8, type: 3}
+  - {fileID: 8300000, guid: 97cde05fa96aea04a849f36361aff901, type: 3}
+  - {fileID: 8300000, guid: 8869347e7bc09a74393ddbc34c6b7dc9, type: 3}
+  - {fileID: 8300000, guid: 7a6681c909846b74a81350417adea193, type: 3}
+  - {fileID: 8300000, guid: 5333ce8fe8af3b743bcaa64e4f765a11, type: 3}
+  - {fileID: 8300000, guid: 1fbaec36c674b7c4fa710432f42c712a, type: 3}
+  - {fileID: 8300000, guid: 68f3229af54634f499bd1bf6422c9b43, type: 3}
+  - {fileID: 8300000, guid: 824efa8afcbbb8e41b821bac5dc1d28a, type: 3}
+  - {fileID: 8300000, guid: 66a772b8feeb2cc44af82a9bb3738980, type: 3}
+  - {fileID: 8300000, guid: a0d3fad0d5362664cac4040617962e73, type: 3}
+  - {fileID: 8300000, guid: 8a63865fc7b1c2744a89dc65e5af6cff, type: 3}
+  - {fileID: 8300000, guid: 7a3fdc3968990174eb18619c8d016ed9, type: 3}
+  - {fileID: 8300000, guid: 56e21019f6213094a93e28bf59ea6177, type: 3}
+  - {fileID: 8300000, guid: eaaf6b18451dc3944b1decec48ca1f42, type: 3}
+  - {fileID: 8300000, guid: 35396a8c4f8c8284eaa6592460b8b2e6, type: 3}
 --- !u!1 &20806810
 GameObject:
   m_ObjectHideFlags: 0
