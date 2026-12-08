@@ -55,14 +55,22 @@ public class UIManager : MonoBehaviour
     public void TogglePause()
     {
         //This method can be used for both pausing and unpausing, so not calling this method a button
-
         if (!isGameOver && !serviceHub.Shop.inShop)
         {
             isPaused = !isPaused; //Flips true or false
             pauseMenu.SetActive(!pauseMenu.activeSelf); //Toggles menu
             settingsMenu.SetActive(false); //Makes sure settings is always off when pausing or unpausing
 
-            if (!isPaused) Time.timeScale = 1; //not Paused
+            if (!isPaused)
+            {
+                Time.timeScale = 1; //not Paused
+
+                int randomChance = Random.Range(0, 10);
+                if (randomChance == 1) //10% chance
+                {
+                    serviceHub.TutorialManager.ChangeTutorialText("Please don't pause again, it hurts so much.");
+                }
+            }
             else Time.timeScale = 0; //Paused
         }
     }

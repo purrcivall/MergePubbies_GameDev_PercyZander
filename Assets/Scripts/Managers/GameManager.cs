@@ -38,6 +38,8 @@ public class GameManager : MonoBehaviour
             serviceHub.TutorialManager.ChangeTutorialText("You got to 500 points! I'm gonna lick you!");
             serviceHub.AudioManager.sfxAudioSource.PlayOneShot(serviceHub.TutorialManager.miscellaneousSounds[Random.Range(11, 13)]);
         }
+
+        if (currentScore >= 600 && !serviceHub.Shop.shopUnlocked) serviceHub.Shop.UnlockShop();
     }
 
     public void UpdateScore()

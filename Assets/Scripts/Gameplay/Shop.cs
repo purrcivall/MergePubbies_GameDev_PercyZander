@@ -32,4 +32,11 @@ public class Shop : MonoBehaviour
             }
         }
     }
+
+    public void UnlockShop()
+    {
+        shopUnlocked = true;
+        //shopPromptUI.SetActive(true);
+        serviceHub.TutorialManager.ChangeTutorialText("You unlocked the shop, I love capitalism!");
+    }
 }
