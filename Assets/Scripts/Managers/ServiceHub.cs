@@ -1,6 +1,6 @@
 using UnityEngine;
 
-//<summary> This script is used to allow Scripts to talk to eachother. - Zander :3 </summary>
+//<summary> This script is used to allow Scripts to talk to eachother. - Zander :3 <summary>
 public class ServiceHub : MonoBehaviour
 {
     public static ServiceHub Instance { get; private set; }

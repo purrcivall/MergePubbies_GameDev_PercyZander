@@ -1,7 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
-//<summary> This script is used for the merging of Pubbies! - Zander :3 </summary>
+//<summary> This script is used for the merging of Pubbies! - Zander :3 <summary>
 public class MergeLogic : MonoBehaviour
 {
     //Big to Small Pubby (0 = Biggest, 9 = Smallest)

@@ -2,7 +2,7 @@ using System.Collections;
 using TMPro;
 using UnityEngine;
 
-//<Summary> This script is used for the fake loading screen before the actual gameplay
+//<Summary> This script is used for the fake loading screen before the actual gameplay - Zander :3 <Summary>
 public class LoadingScreen : MonoBehaviour
 {
     ServiceHub serviceHub;
