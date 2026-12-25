@@ -16,6 +16,8 @@ public class Spawner : MonoBehaviour
 
     public int currentPubby = 9;
     public int nextPubby;
+    public int biggestPubby = 6;
+    [SerializeField] int smallestPubby = 9;
     public (int,int) evilPubbyChance = (1, 100);
     public bool isEvilPubby = false;
 
@@ -39,11 +41,11 @@ public class Spawner : MonoBehaviour
         lastSpawnTime = cooldown;
 
         currentPubby = 9;
-        nextPubby = Random.Range(6, 10);
+        nextPubby = Random.Range(biggestPubby, smallestPubby + 1);
         gameObject.GetComponent<SpriteRenderer>().sprite = serviceHub.MergeLogic.pubbySprites[currentPubby];
         gameObject.GetComponent<SpriteRenderer>().sortingOrder = currentPubby;
 
-        clone = Instantiate(nextPubbyPrefab, nextPubbySpawner.transform.position, Quaternion.identity);
+        if(!GameManager.isHardMode) clone = Instantiate(nextPubbyPrefab, nextPubbySpawner.transform.position, Quaternion.identity);
 
         StartCoroutine(CooldownTimer());
     }
@@ -82,7 +84,7 @@ public class Spawner : MonoBehaviour
 
             Instantiate(pubbyPrefab, transform.position, Quaternion.identity);
             StartCoroutine(ChangeCurrentPubby());
-            Destroy(clone);
+            if (!GameManager.isHardMode) Destroy(clone);
 
             serviceHub.TutorialManager.RandomMessageChance();
         }
@@ -92,8 +94,8 @@ public class Spawner : MonoBehaviour
     {
         yield return new WaitForSeconds(.01f);
         currentPubby = nextPubby;
-        nextPubby = Random.Range(6, 10);
-        clone = Instantiate(nextPubbyPrefab, nextPubbySpawner.transform.position, Quaternion.identity);
+        nextPubby = Random.Range(biggestPubby, smallestPubby + 1);
+        if (!GameManager.isHardMode) clone = Instantiate(nextPubbyPrefab, nextPubbySpawner.transform.position, Quaternion.identity);
 
         int evilChance = Random.Range(1, evilPubbyChance.Item2+1); //The +1 is because the Max is exlusive in Random.Range
         if (evilChance == 1)

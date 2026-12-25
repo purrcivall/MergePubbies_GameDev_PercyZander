@@ -42,7 +42,7 @@ public class MergeLogic : MonoBehaviour
         if (!collision.gameObject.CompareTag("Floor")) //Makes sure the Pubby doesn't just roll all the time
         {
             float direction = Random.Range(-1f, 1f);
-            GetComponent<Rigidbody2D>().AddForce(Vector2.right * direction * 0.5f, ForceMode2D.Impulse);
+            GetComponent<Rigidbody2D>().AddForce(0.5f * direction * Vector2.right, ForceMode2D.Impulse);
         }
     }
 
@@ -56,6 +56,12 @@ public class MergeLogic : MonoBehaviour
                 serviceHub.GameManager.AddScore(pubbyScore[currentPubbyIndex]);
                 UpgradePubby();
             }
+        }
+
+        if (GameManager.isHardMode)
+        {
+            float direction = Random.Range(-1f, 1f);
+            GetComponent<Rigidbody2D>().AddForce(0.5f * direction * Vector2.right, ForceMode2D.Impulse);
         }
     }
 

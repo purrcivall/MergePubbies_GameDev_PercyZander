@@ -8,6 +8,11 @@ public class SaveManager : MonoBehaviour
 {
     ServiceHub serviceHub;
 
+    private void Awake()
+    {
+        Load();
+    }
+
     private void Start()
     {
         serviceHub = ServiceHub.Instance;
@@ -23,9 +28,27 @@ public class SaveManager : MonoBehaviour
         PlayerData data = new PlayerData();
         data.highScore = GameManager.highScore;
         data.tutorialEnabled = GameManager.tutorialEnabled;
+        data.hardModeEnabled = GameManager.isHardMode;
 
         bf.Serialize(file, data);
         file.Close();
+    }
+
+    public void SaveAndQuit()
+    {
+        BinaryFormatter bf = new BinaryFormatter();
+        FileStream file = File.Create(Application.persistentDataPath + "/playerInfo.dat");
+
+        PlayerData data = new PlayerData();
+        data.highScore = GameManager.highScore;
+        data.tutorialEnabled = GameManager.tutorialEnabled;
+        data.hardModeEnabled = GameManager.isHardMode;
+
+        bf.Serialize(file, data);
+        file.Close();
+
+        Debug.Log("Game Saved and Quit");
+        Application.Quit();
     }
 
     public void Load()
@@ -39,6 +62,7 @@ public class SaveManager : MonoBehaviour
 
             GameManager.highScore = data.highScore;
             GameManager.tutorialEnabled = data.tutorialEnabled;
+            GameManager.isHardMode = data.hardModeEnabled;
         }
     }
 }
@@ -48,4 +72,5 @@ class PlayerData
 {
     public int highScore;
     public bool tutorialEnabled;
+    public bool hardModeEnabled;
 }

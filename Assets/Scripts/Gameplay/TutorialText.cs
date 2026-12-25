@@ -13,7 +13,11 @@ public class TutorialText : MonoBehaviour
 
     IEnumerator StartDeletionTime()
     {
-        yield return new WaitForSeconds(deletionTime);
-        Destroy(gameObject);
+        if (GameManager.isHardMode) Destroy(gameObject);
+        else
+        {
+            yield return new WaitForSeconds(deletionTime);
+            Destroy(gameObject);
+        }
     }
 }

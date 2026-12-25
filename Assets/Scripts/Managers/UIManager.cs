@@ -75,12 +75,6 @@ public class UIManager : MonoBehaviour
         }
     }
 
-    public void QuitGameButton()
-    {
-        serviceHub.SaveManager.Save();
-        Application.Quit();
-    }
-
     public void DeleteDataButton()
     {
         GameManager.highScore = 0;

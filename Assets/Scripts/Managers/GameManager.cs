@@ -8,6 +8,10 @@ public class GameManager : MonoBehaviour
     int currentScore = 0;
     public static int highScore = 0;
 
+    public static bool isHardMode = false;
+    [SerializeField] Toggle hardModeToggle;
+    [SerializeField] GameObject gameOverTriggerObject; //While a little confusing, I want to have everything neat in one place
+
     public static bool tutorialEnabled = true;
     [SerializeField] GameObject tutorialPubby;
     [SerializeField] Toggle tutorialToggle;
@@ -24,6 +28,7 @@ public class GameManager : MonoBehaviour
         highScoreDisplay.text = $"Best: {highScore}";
         tutorialPubby.SetActive(tutorialEnabled);
         tutorialToggle.isOn = tutorialEnabled;
+        if(hardModeToggle != null) hardModeToggle.isOn = isHardMode;
     }
 
     public void AddScore(int scoreToAdd)
@@ -49,10 +54,26 @@ public class GameManager : MonoBehaviour
         gameOverScoreDisplay.text = $"Score: {currentScore}";
     }
 
-    public void ChangeBool(bool boolValue)
+    public void ToggleTutorial(bool boolValue)
     {
         tutorialEnabled = boolValue;
         tutorialPubby.SetActive(tutorialEnabled);
         serviceHub.SaveManager.Save();
+    }
+
+    public void ToggleHardMode(bool boolValue)
+    {
+        isHardMode = boolValue;
+        serviceHub.SaveManager.Save();
+    }
+
+    public void SetUpDifficulty()
+    {
+        if (isHardMode)
+        {
+            gameOverTriggerObject.transform.localScale = new Vector2(9.421308f, 0.721035f); //OG Hitbox size
+            serviceHub.Spawner.evilPubbyChance.Item2 = 50; //Doubles the chance of spawning an Evil Pubby
+            serviceHub.Spawner.biggestPubby = 7; //Removes the Shiba from the pool of Pubbies that can spawn
+        }
     }
 }

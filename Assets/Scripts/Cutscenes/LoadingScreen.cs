@@ -22,9 +22,16 @@ public class LoadingScreen : MonoBehaviour
     {
         serviceHub = ServiceHub.Instance;
 
-        randomLoadTime = Random.Range(3, 5);
-
-        tipDisplay.text = $"Tip: {tips[Random.Range(0, tips.Length)]}";
+        if (GameManager.isHardMode)
+        {
+            randomLoadTime = Random.Range(6, 10);
+            tipDisplay.text = "";
+        }
+        else
+        {
+            randomLoadTime = Random.Range(3, 5);
+            tipDisplay.text = $"Tip: {tips[Random.Range(0, tips.Length)]}";
+        }
 
         StartCoroutine(StartLoading());
     }
@@ -41,5 +48,7 @@ public class LoadingScreen : MonoBehaviour
         gamePlay.SetActive(true);
         loadingScreen.SetActive(false);
         serviceHub.AudioManager.sfxAudioSource.PlayOneShot(serviceHub.TutorialManager.miscellaneousSounds[Random.Range(13, 16)]);
+
+        serviceHub.GameManager.SetUpDifficulty();
     }
 }
