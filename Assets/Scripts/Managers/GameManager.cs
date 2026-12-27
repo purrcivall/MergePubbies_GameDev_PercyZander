@@ -10,13 +10,14 @@ public class GameManager : MonoBehaviour
 
     public static bool isHardMode = false;
     [SerializeField] Toggle hardModeToggle;
-    [SerializeField] GameObject gameOverTriggerObject; //While a little confusing, I want to have everything neat in one place
+    [SerializeField] GameObject gameOverTriggerObject;
 
     public static bool tutorialEnabled = true;
     [SerializeField] GameObject tutorialPubby;
     [SerializeField] Toggle tutorialToggle;
 
-    [SerializeField] TextMeshProUGUI currentScoreDisplay; //Calling these "Displays" instead of text so its not currentScoreText.text
+    //Calling these "Displays" instead of text so its not currentScoreText.text
+    [SerializeField] TextMeshProUGUI currentScoreDisplay; 
     [SerializeField] TextMeshProUGUI highScoreDisplay;
     [SerializeField] TextMeshProUGUI gameOverScoreDisplay;
 
@@ -38,9 +39,10 @@ public class GameManager : MonoBehaviour
 
         UpdateScore();
 
-        if (currentScore == 500)
+        if (currentScore == 500 && GameManager.tutorialEnabled)
         {
             serviceHub.TutorialManager.ChangeTutorialText("You got to 500 points! I'm gonna lick you!");
+            serviceHub.AudioManager.sfxAudioSource.Stop();
             serviceHub.AudioManager.sfxAudioSource.PlayOneShot(serviceHub.TutorialManager.miscellaneousSounds[Random.Range(11, 13)]);
         }
 
@@ -71,9 +73,12 @@ public class GameManager : MonoBehaviour
     {
         if (isHardMode)
         {
-            gameOverTriggerObject.transform.localScale = new Vector2(9.421308f, 0.721035f); //OG Hitbox size
-            serviceHub.Spawner.evilPubbyChance.Item2 = 50; //Doubles the chance of spawning an Evil Pubby
-            serviceHub.Spawner.biggestPubby = 7; //Removes the Shiba from the pool of Pubbies that can spawn
+            //OG Hitbox size
+            gameOverTriggerObject.transform.localScale = new Vector2(9.421308f, 0.721035f);
+            //Doubles the chance of spawning an Evil Pubby
+            serviceHub.Spawner.evilPubbyChance.Item2 = 50;
+            //Removes the Shiba from the pool of Pubbies that can spawn
+            serviceHub.Spawner.biggestPubby = 7; 
         }
     }
 }

@@ -29,8 +29,12 @@ public class MergeLogic : MonoBehaviour
         {
             isEvilPubby = true;
             greenAura.Play();
-            serviceHub.TutorialManager.ChangeTutorialText("Evil Pubby Alert! Merge it with its good counterpart!");
-            serviceHub.AudioManager.sfxAudioSource.PlayOneShot(serviceHub.TutorialManager.miscellaneousSounds[Random.Range(2, 7)]);
+            if (GameManager.tutorialEnabled)
+            {
+                serviceHub.TutorialManager.ChangeTutorialText("Evil Pubby Alert! Merge it with its good counterpart!");
+                serviceHub.AudioManager.sfxAudioSource.Stop();
+                serviceHub.AudioManager.sfxAudioSource.PlayOneShot(serviceHub.TutorialManager.miscellaneousSounds[Random.Range(2, 7)]);
+            }
         }
 
         currentPubbyIndex = serviceHub.Spawner.currentPubby;
@@ -39,20 +43,25 @@ public class MergeLogic : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (!collision.gameObject.CompareTag("Floor")) //Makes sure the Pubby doesn't just roll all the time
+        //Makes sure the Pubby doesn't just roll all the time
+        if (!collision.gameObject.CompareTag("Floor")) 
         {
             float direction = Random.Range(-1f, 1f);
             GetComponent<Rigidbody2D>().AddForce(0.5f * direction * Vector2.right, ForceMode2D.Impulse);
         }
     }
 
-    private void OnCollisionStay2D(Collision2D collision) //For Collision between Pubbies
+    //For Collision between Pubbies
+    private void OnCollisionStay2D(Collision2D collision) 
     {
-        if (collision.gameObject.CompareTag(gameObject.tag)) //Makes sure tags match
+        //Makes sure tags match
+        if (collision.gameObject.CompareTag(gameObject.tag)) 
         {
-            if (gameObject.GetInstanceID() > collision.gameObject.GetInstanceID()) //This makes sure the method is only called once for each collision
+            //This makes sure the method is only called once for each collision
+            if (gameObject.GetInstanceID() > collision.gameObject.GetInstanceID()) 
             {
-                Destroy(collision.gameObject); //Destroys the other Pubby
+                //Destroys the other Pubby
+                Destroy(collision.gameObject); 
                 serviceHub.GameManager.AddScore(pubbyScore[currentPubbyIndex]);
                 UpgradePubby();
             }
@@ -79,8 +88,12 @@ public class MergeLogic : MonoBehaviour
         {
             serviceHub.AudioManager.PlaySuccess();
             Destroy(gameObject);
-            serviceHub.TutorialManager.ChangeTutorialText("OMG! You merged your first big pubbies! \nand it disintegrated!");
-            serviceHub.AudioManager.sfxAudioSource.PlayOneShot(serviceHub.TutorialManager.miscellaneousSounds[Random.Range(7, 11)]);
+            if (GameManager.tutorialEnabled)
+            {
+                serviceHub.TutorialManager.ChangeTutorialText("OMG! You merged your first big pubbies! \nand it disintegrated!");
+                serviceHub.AudioManager.sfxAudioSource.Stop();
+                serviceHub.AudioManager.sfxAudioSource.PlayOneShot(serviceHub.TutorialManager.miscellaneousSounds[Random.Range(7, 11)]);
+            }
         }
         else UpdatePubbyInformation();
     }

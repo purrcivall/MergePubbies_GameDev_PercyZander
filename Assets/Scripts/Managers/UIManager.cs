@@ -10,7 +10,8 @@ public class UIManager : MonoBehaviour
     [SerializeField] GameObject pauseMenu;
 
     public bool isPaused;
-    public bool isGameOver; //Will make it so you can't paused after GameOver is triggered
+    //Will make it so you can't paused after GameOver is triggered
+    public bool isGameOver; 
 
     ServiceHub serviceHub;
 
@@ -25,8 +26,10 @@ public class UIManager : MonoBehaviour
 
     public void ChangeSceneButton(int sceneValue)
     {
-        serviceHub.SaveManager.Save(); //Save the game when changing scenes
-        SceneManager.LoadScene(sceneValue); //sceneValue is handled within the Unity Editor
+        //Save the game when changing scenes
+        serviceHub.SaveManager.Save();
+        //sceneValue is handled within the Unity Editor
+        SceneManager.LoadScene(sceneValue); 
     }
 
     public void ToggleSettingsButton()
@@ -57,21 +60,27 @@ public class UIManager : MonoBehaviour
         //This method can be used for both pausing and unpausing, so not calling this method a button
         if (!isGameOver && !serviceHub.Shop.inShop)
         {
-            isPaused = !isPaused; //Flips true or false
-            pauseMenu.SetActive(!pauseMenu.activeSelf); //Toggles menu
-            settingsMenu.SetActive(false); //Makes sure settings is always off when pausing or unpausing
+            //Flips true or false
+            isPaused = !isPaused;
+            //Toggles menu
+            pauseMenu.SetActive(!pauseMenu.activeSelf);
+            //Makes sure settings is always off when pausing or unpausing
+            settingsMenu.SetActive(false); 
 
             if (!isPaused)
             {
-                Time.timeScale = 1; //not Paused
+                //not Paused
+                Time.timeScale = 1; 
 
                 int randomChance = Random.Range(0, 10);
-                if (randomChance == 1) //10% chance
+                //10% chance
+                if (randomChance == 1) 
                 {
                     serviceHub.TutorialManager.ChangeTutorialText("Please don't pause again, it hurts so much.");
                 }
             }
-            else Time.timeScale = 0; //Paused
+            //Paused
+            else Time.timeScale = 0; 
         }
     }
 

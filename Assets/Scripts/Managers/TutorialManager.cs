@@ -6,7 +6,8 @@ public class TutorialManager : MonoBehaviour
 {
     [SerializeField] string[] randomMessages;
     [SerializeField] AudioClip[] randomSounds;
-    public AudioClip[] miscellaneousSounds; //This is for sounds that are not random, but are still used in the tutorial manager. For example, the 500 points sound.
+    //This is for sounds that are not random, but are still used in the tutorial manager. For example, the 500 points sound.
+    public AudioClip[] miscellaneousSounds; 
 
     int messageCooldown;
     bool playPeanutButterSound = true;
@@ -22,11 +23,12 @@ public class TutorialManager : MonoBehaviour
 
     public void ChangeTutorialText(string newText)
     {
-        tutorialText.text = newText;
+        if (GameManager.tutorialEnabled) tutorialText.text = newText;
     }
 
     public void RandomMessageChance()
     {
+        if (!GameManager.tutorialEnabled) return;
         messageCooldown++;
         int cooldown = 9;
         
@@ -37,6 +39,7 @@ public class TutorialManager : MonoBehaviour
             if(randomMessages[randomIndex] == "Ough, I love peanut butter, but I can't eat it cause I'll get fat." && playPeanutButterSound)
             {
                 tutorialText.text = randomMessages[randomIndex];
+                serviceHub.AudioManager.sfxAudioSource.Stop();
                 serviceHub.AudioManager.sfxAudioSource.PlayOneShot(randomSounds[randomIndex]);
                 messageCooldown = 0;
                 playPeanutButterSound = false;
@@ -48,6 +51,7 @@ public class TutorialManager : MonoBehaviour
             else
             {
                 tutorialText.text = randomMessages[randomIndex];
+                serviceHub.AudioManager.sfxAudioSource.Stop();
                 serviceHub.AudioManager.sfxAudioSource.PlayOneShot(randomSounds[randomIndex]);
                 messageCooldown = 0;
             }
@@ -56,7 +60,11 @@ public class TutorialManager : MonoBehaviour
 
     public void JohnGotTouched()
     {
-        tutorialText.text = "Dont touch me, don't ever touch me";
-        serviceHub.AudioManager.sfxAudioSource.PlayOneShot(miscellaneousSounds[Random.Range(16, 18)]);
+        if (GameManager.tutorialEnabled)
+        {
+            tutorialText.text = "Dont touch me, don't ever touch me";
+            serviceHub.AudioManager.sfxAudioSource.Stop();
+            serviceHub.AudioManager.sfxAudioSource.PlayOneShot(miscellaneousSounds[Random.Range(16, 18)]);
+        }
     }
 }

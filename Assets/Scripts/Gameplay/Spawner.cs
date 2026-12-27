@@ -35,7 +35,8 @@ public class Spawner : MonoBehaviour
     {
         serviceHub = ServiceHub.Instance;
 
-        pubbyBarks = Resources.LoadAll<AudioClip>("Barks"); //Takes barks from audio folder
+        //Takes barks from audio folder
+        pubbyBarks = Resources.LoadAll<AudioClip>("Barks"); 
 
         currentX = 0;
         lastSpawnTime = cooldown;
@@ -55,20 +56,17 @@ public class Spawner : MonoBehaviour
         if (!serviceHub.UIManager.isPaused)
         {
             mousePos = Input.mousePosition;
-            mousePos = Camera.main.ScreenToWorldPoint(mousePos); //Gets mouse position from screen to world coordinates
+            //Gets mouse position from screen to world coordinates
+            mousePos = Camera.main.ScreenToWorldPoint(mousePos); 
             currentX = mousePos.x;
 
             //Prevents spawner from going past certain point
-            if (currentX < minX)
-            {
-                currentX = minX;
-                canSpawn = false;
-            }
-            else if (currentX > maxX)
-            {
-                currentX = maxX;
-                canSpawn = false;
-            }
+            if (currentX < minX) currentX = minX;
+            else if (currentX > maxX) currentX = maxX;
+
+            //Player cannot drop Pubbies past a certain point
+            if (mousePos.x < minX - 1) canSpawn = false;
+            else if(mousePos.x > maxX + 1) canSpawn = false;
             else canSpawn = true;
 
             transform.position = new Vector3(currentX, transform.position.y, transform.position.z);
@@ -97,7 +95,8 @@ public class Spawner : MonoBehaviour
         nextPubby = Random.Range(biggestPubby, smallestPubby + 1);
         if (!GameManager.isHardMode) clone = Instantiate(nextPubbyPrefab, nextPubbySpawner.transform.position, Quaternion.identity);
 
-        int evilChance = Random.Range(1, evilPubbyChance.Item2+1); //The +1 is because the Max is exlusive in Random.Range
+        //The +1 is because the Max is exlusive in Random.Range
+        int evilChance = Random.Range(1, evilPubbyChance.Item2+1); 
         if (evilChance == 1)
         {
             isEvilPubby = true;

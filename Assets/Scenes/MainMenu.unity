@@ -1992,11 +1992,11 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 685454801}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -827, y: -546}
-  m_SizeDelta: {x: 489.2421, y: 81.1502}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: -112.99994, y: -49}
+  m_SizeDelta: {x: 489.24207, y: 81.15021}
+  m_Pivot: {x: 0, y: 0}
 --- !u!114 &452250858
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4500,7 +4500,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   hardModeToggle: {fileID: 1280259941}
-  hardModeObjects: []
+  gameOverTriggerObject: {fileID: 0}
   tutorialPubby: {fileID: 452250856}
   tutorialToggle: {fileID: 1376419218}
   currentScoreDisplay: {fileID: 510370611}

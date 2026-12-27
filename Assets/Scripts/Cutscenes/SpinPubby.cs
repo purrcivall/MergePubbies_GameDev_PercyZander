@@ -5,6 +5,7 @@ public class SpinPubby : MonoBehaviour
 {
     private void Update()
     {
-        transform.Rotate(new Vector2(15,30) * Time.deltaTime); //This looks extremely funny so I'm keeping it
+        //This looks extremely funny so I'm keeping it
+        transform.Rotate(new Vector2(15,30) * Time.deltaTime); 
     }
 }

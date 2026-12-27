@@ -25,7 +25,8 @@ public class FallingPubbies : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        rb.linearVelocity /= 2; //Halfs velocity to prevent fast falling
+        //Halfs velocity to prevent fast falling
+        rb.linearVelocity /= 2; 
         transform.position = new Vector2(Random.Range(minX, maxX), Random.Range(minY, maxY));
         transform.Rotate(0, 0, Random.Range(0, 360));
     }

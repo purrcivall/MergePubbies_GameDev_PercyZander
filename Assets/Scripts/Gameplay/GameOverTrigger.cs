@@ -57,9 +57,10 @@ public class GameOverTrigger : MonoBehaviour
             yield return new WaitForSeconds(1f);
 
             if (isTriggerStay) currentCountDown++;
-            if (currentCountDown == 3)
+            if (currentCountDown == 3 && GameManager.tutorialEnabled)
             {
                 serviceHub.TutorialManager.ChangeTutorialText("Get your Pubbies out of that red line! \nHuss Huss Huss!");
+                serviceHub.AudioManager.sfxAudioSource.Stop();
                 serviceHub.AudioManager.sfxAudioSource.PlayOneShot(serviceHub.TutorialManager.miscellaneousSounds[Random.Range(0,2)]);
             }
 
@@ -77,7 +78,8 @@ public class GameOverTrigger : MonoBehaviour
         }
     }
 
-    IEnumerator QuickCheckTrigger() //Used to reset counter when collider leaves
+    //Used to reset counter when collider leaves
+    IEnumerator QuickCheckTrigger() 
     {
         yield return new WaitForSeconds(.1f);
 

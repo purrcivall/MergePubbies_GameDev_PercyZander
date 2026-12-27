@@ -2,7 +2,8 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 
 //<summary> This script is used for the signs and other info in the Shop! - Zander :3 <summary>
-public class ShopInformation : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler // Required for OnPointerEnter and OnPointerExit methods
+// Required for OnPointerEnter and OnPointerExit methods
+public class ShopInformation : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler 
 {
     [SerializeField] Transform maxY;
     [SerializeField] Transform minY;
